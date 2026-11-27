@@ -1,8 +1,8 @@
-# Hytaý dili 1
+# Hytaý dili
 
 ## Türkmençe
 
-**Hytaý dili 1** — türkmen dilinden hytaý dilini öwrenmek üçin niýetlenen, internetsiz işleýän okuw programmasy.
+**Hytaý dili** — türkmen dilinden hytaý dilini öwrenmek üçin niýetlenen, internetsiz işleýän okuw programmasy.
 
 ### Tehnologiýalar
 
@@ -59,7 +59,7 @@ MIT
 
 ## English
 
-**Hytaý dili 1** is an offline learning app for studying Chinese from Turkmen.
+**Hytaý dili** is an offline learning app for studying Chinese from Turkmen.
 
 ### Stack
 

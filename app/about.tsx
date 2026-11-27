@@ -23,7 +23,7 @@ const SHAPAK_LOGO = require("../assets/images/shapak_logo.png");
 const APP_VERSION =
   Constants.expoConfig?.version ?? Constants.manifest?.version ?? "1.0.0";
 
-const APP_NAME = "Hytaý dili 1";
+const APP_NAME = "Hytaý dili";
 const TEAM_EMAIL = "shapak.apps@gmail.com";
 const GITHUB_REPO_URL = "https://github.com/Shapak-Apps/turkmen-chinese";
 const GITHUB_ORG_URL = "https://github.com/Shapak-Apps";

@@ -1,4 +1,4 @@
-# Contributing to Hytaý dili 1
+# Contributing to Hytaý dili
 
 Thanks for helping! This guide gets you from zero to your first pull request.
 
