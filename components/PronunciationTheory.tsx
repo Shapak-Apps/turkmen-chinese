@@ -13,6 +13,7 @@ import {
   CLASSROOM_EXPRESSIONS,
   STROKES,
 } from "@/assets/data/pronunciation_data";
+import { PINYIN_AUDIO } from "@/assets/audio/pinyin";
 import { Audio } from "expo-av";
 import * as Speech from "expo-speech";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -30,19 +31,19 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
-// Map of audio file requires — expo needs static requires
 const audioCache: Record<string, Audio.Sound> = {};
 
+// Recordings ship inside the app (assets/audio/pinyin), so they play without internet.
+// A name with no recording (o1, eng1) goes to text-to-speech, as before.
 async function playPinyin(filename: string) {
   try {
     if (audioCache[filename]) {
       await audioCache[filename].replayAsync();
       return;
     }
-    const { sound } = await Audio.Sound.createAsync(
-      { uri: `https://raw.githubusercontent.com/davinfifield/mp3-chinese-pinyin-sound/master/mp3/${filename}.mp3` },
-      { shouldPlay: true }
-    );
+    const source = PINYIN_AUDIO[filename];
+    if (source === undefined) throw new Error(`no recording for ${filename}`);
+    const { sound } = await Audio.Sound.createAsync(source, { shouldPlay: true });
     audioCache[filename] = sound;
   } catch {
     const text = filename.replace(/[0-9]/g, "");
