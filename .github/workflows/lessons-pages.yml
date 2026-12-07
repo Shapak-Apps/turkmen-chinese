@@ -1,0 +1,50 @@
+name: Lessons to Pages
+
+# Publishes lessons/ as plain files on GitHub Pages, only after the lessons check passes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lessons/**"
+      - "constants/lessonsSchema.ts"
+      - "constants/courseDataSchema.ts"
+      - "lib/__tests__/lessons.test.ts"
+      - ".github/workflows/lessons-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check lessons
+        run: npx jest lib/__tests__/lessons.test.ts
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: lessons
+      - id: deployment
+        uses: actions/deploy-pages@v5

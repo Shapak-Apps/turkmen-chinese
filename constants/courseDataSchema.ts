@@ -131,7 +131,7 @@ const LessonSchema = z.object({
   questions: z.array(QuestionSchema),
 });
 
-const ChapterSchema = z.object({
+export const ChapterSchema = z.object({
   id: z.number(),
   title: z.string(),
   description: z.string().optional(),
